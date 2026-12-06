@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العالمية لأجهزة الآيفون | حجز وطلب إلكتروني</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-2: #182133;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #132238, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 14px 60px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-free {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .wa-direct {
+      background: var(--accent-2);
+      color: #06210f;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .devices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .device-card {
+      background: var(--card-2);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .device-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .device-card.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .discount-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .phone-art {
+      height: 120px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .phone-frame {
+      width: 58px;
+      height: 98px;
+      border-radius: 12px;
+      border: 3px solid #cbd5e1;
+      background: linear-gradient(160deg, #38bdf8 0%, #1d4ed8 55%, #0f172a 100%);
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .phone-notch {
+      width: 24px;
+      height: 6px;
+      background: #090d16;
+      border-radius: 99px;
+      margin: 5px auto 0;
+    }
+
+    .device-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .device-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .device-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+    }
+
+    .shamcash-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .code-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .wallet-code {
+      background: var(--bg);
+      border: 1px dashed var(--accent);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: #7dd3fc;
+      word-break: break-all;
+      flex: 1;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: 0.15s ease;
+    }
+
+    .btn-copy {
+      background: var(--accent);
+      color: #061826;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .summary-box {
+      background: var(--card-2);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.95rem;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #4ade80;
+      padding-top: 10px;
+    }
+
+    .agree-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--accent-2);
+      color: #05200e;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: none;
+      font-size: 0.9rem;
+    }
+
+    .confirm-box {
+      display: none;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .modal-card h3 {
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .modal-card p {
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>
+          العالمية لأجهزة الآيفون
+          <span class="badge-free">شحن مجاني لجميع دول العالم</span>
+        </h1>
+        <p>موقعنا: المملكة العربية السعودية • تواصل مباشر: +966 57 976 3593</p>
+      </div>
+      <a class="wa-direct" href="https://wa.me/966579763593" target="_blank" rel="noopener">
+        تواصل واتساب: +966 57 976 3593
+      </a>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">1. اختر نوع الآيفون (الأسعار شاملة خصم 30% والشحن المجاني)</h2>
+      <div class="devices-grid" id="devicesGrid"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">2. بيانات المشتري ومكان السكن</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="fullName">الاسم الثلاثي *</label>
+          <input type="text" id="fullName" placeholder="مثال: أحمد محمد علي" required />
+        </div>
+        <div class="field">
+          <label for="phoneMain">رقم الهاتف (واتساب) *</label>
+          <input type="tel" id="phoneMain" placeholder="مثال: 09XXXXXXXX أو +963..." required />
+        </div>
+        <div class="field">
+          <label for="phoneAlt">رقم هاتف بديل *</label>
+          <input type="tel" id="phoneAlt" placeholder="رقم احتياطي للتواصل" required />
+        </div>
+        <div class="field">
+          <label for="governorate">المحافظة / المنطقة *</label>
+          <select id="governorate" required>
+            <option value="">اختر المحافظة</option>
+            <option value="دمشق">دمشق</option>
+            <option value="ريف دمشق">ريف دمشق</option>
+            <option value="حلب">حلب</option>
+            <option value="حمص">حمص</option>
+            <option value="حماة">حماة</option>
+            <option value="اللاذقية">اللاذقية</option>
+            <option value="طرطوس">طرطوس</option>
+            <option value="إدلب">إدلب</option>
+            <option value="درعا">درعا</option>
+            <option value="السويداء">السويداء</option>
+            <option value="القنيطرة">القنيطرة</option>
+            <option value="دير الزور">دير الزور</option>
+            <option value="الرقة">الرقة</option>
+            <option value="الحسكة">الحسكة</option>
+            <option value="خارج سوريا (شحن دولي)">خارج سوريا (شحن دولي)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="address">مكان السكن بالتفصيل *</label>
+          <input type="text" id="address" placeholder="الحي، الشارع، أقرب معلم" required />
+        </div>
+        <div class="field">
+          <label for="color">اللون المفضل</label>
+          <select id="color">
+            <option value="تيتانيوم طبيعي">تيتانيوم طبيعي</option>
+            <option value="أسود">أسود</option>
+            <option value="أبيض">أبيض</option>
+            <option value="أزرق">أزرق</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">3. دفع العربون عبر شام كاش (إلزامي قبل اعتماد الشحن)</h2>
+      <div class="shamcash-box">
+        <p><strong>المبلغ المطلوب تحويله كعربون ثابت:</strong> 75 دولار أمريكي ($75)</p>
+        <p><strong>اسم المستفيد في شام كاش:</strong> خديجة نوري علي</p>
+        <div class="code-row">
+          <div class="wallet-code" id="shamcashCode">90b034fd269631f01a2e3990ac2c06c0</div>
+          <button type="button" class="btn btn-copy" onclick="copyCode()">نسخ كود شام كاش</button>
+        </div>
+        <p class="device-meta">بعد إتمام التحويل بقيمة 75$، أدخل رقم عملية الدفع في الحقل أدناه؛ لن يتم اعتماد أو إرسال طلب الشحن بدون رقم عملية الدفع.</p>
+      </div>
+
+      <div class="field">
+        <label for="txRef">رقم عملية الدفع في شام كاش *</label>
+        <input type="text" id="txRef" placeholder="أدخل رقم العملية / المرجع بعد التحويل" required />
+      </div>
+
+      <div class="summary-box" id="orderSummary"></div>
+
+      <div class="agree-row">
+        <input type="checkbox" id="agreeTerms" />
+        <label for="agreeTerms">أوافق على شروط البيع والشحن، و</label>
+        <button type="button" class="link-btn" onclick="openModal()">اقرأ الاتفاقية</button>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <button type="button" class="submit-btn" onclick="submitOrder()">
+        تأكيد الطلب وإرسال عبر واتساب (+966 57 976 3593)
+      </button>
+
+      <div class="confirm-box" id="confirmBox">
+        <p><strong>تم تجهيز طلبك بنجاح!</strong></p>
+        <p id="confirmDetails" class="device-meta"></p>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px;">
+          <a id="storeWaLink" class="wa-direct" target="_blank" rel="noopener">إرسال الطلب إلى واتساب المتجر</a>
+          <a id="clientWaLink" class="btn btn-secondary" style="text-decoration:none;" target="_blank" rel="noopener">إرسال رسالة تأكيد لرقم المشتري</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="agreementModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <h3>اتفاقية البيع والشحن — العالمية لأجهزة الآيفون</h3>
+      <p><strong>1. الجهة والشحن:</strong> يعمل متجر "العالمية لأجهزة الآيفون" من المملكة العربية السعودية ويقدم شحناً مجانياً لجميع دول العالم.</p>
+      <p><strong>2. العربون وباقي السعر:</strong> يتم دفع عربون ثابت بقيمة <strong>75 دولار</strong> عبر تطبيق شام كاش على الكود <code>90b034fd269631f01a2e3990ac2c06c0</code> باسم <strong>خديجة نوري علي</strong>، ويُخصم من إجمالي سعر الجهاز بعد خصم 30%.</p>
+      <p><strong>3. شرط رقم العملية:</strong> لا تتم الموافقة على طلب الشحن أو تجهيز الجهاز إلا بعد إدخال رقم عملية الدفع الصحيح ومطابقته في كشف المحفظة.</p>
+      <p><strong>4. التوثيق والمسؤولية:</strong> يتم تصوير الجهاز ورقمه التسلسلي قبل الشحن، وفي حال إلغاء المشتري بعد الشحن دون وجود عيب مصنعي تُخصم تكاليف النقل والعودة من العربون.</p>
+      <button type="button" class="btn btn-copy" style="margin-top: 10px;" onclick="closeModal()">إغلاق الاتفاقية</button>
+    </div>
+  </div>
+
+  <script>
+    const STORE_WHATSAPP = "966579763593";
+    const DEPOSIT_USD = 75;
+    const SHAMCASH_CODE = "90b034fd269631f01a2e3990ac2c06c0";
+    const BENEFICIARY = "خديجة نوري علي";
+
+    const DEVICES = [
+      { id: "iphone-17", name: "آيفون 17 (iPhone 17)", price: 475, note: "شحن مجاني • ضمان أصلي" },
+      { id: "iphone-18", name: "آيفون 18 (iPhone 18)", price: 650, note: "شحن مجاني • ضمان أصلي" },
+      { id: "iphone-19", name: "آيفون 19 (iPhone 19)", price: 850, note: "شحن مجاني • ضمان أصلي" }
+    ];
+
+    let selectedDevice = DEVICES[0];
+
+    function renderDevices() {
+      const grid = document.getElementById("devicesGrid");
+      grid.innerHTML = DEVICES.map((d) => `
+        <div class="device-card ${d.id === selectedDevice.id ? "active" : ""}" onclick="selectDevice('${d.id}')">
+          <span class="discount-tag">خصم 30%</span>
+          <div class="phone-art">
+            <div class="phone-frame"><div class="phone-notch"></div></div>
+          </div>
+          <div>
+            <div class="device-name">${d.name}</div>
+            <div class="device-price">$${d.price}</div>
+            <div class="device-meta">${d.note}</div>
+          </div>
+        </div>
+      `).join("");
+      updateSummary();
+    }
+
+    function selectDevice(id) {
+      const found = DEVICES.find((d) => d.id === id);
+      if (found) {
+        selectedDevice = found;
+        renderDevices();
+      }
+    }
+
+    function updateSummary() {
+      const remaining = Math.max(0, selectedDevice.price - DEPOSIT_USD);
+      document.getElementById("orderSummary").innerHTML = `
+        <div class="summary-row"><span>الجهاز المختار:</span><span>${selectedDevice.name} (خصم 30%)</span></div>
+        <div class="summary-row"><span>سعر الجهاز النهائي:</span><span>$${selectedDevice.price}</span></div>
+        <div class="summary-row"><span>الشحن من السعودية:</span><span>مجاني</span></div>
+        <div class="summary-row"><span>العربون المطلوب عبر شام كاش:</span><span>$${DEPOSIT_USD}</span></div>
+        <div class="summary-row"><span>المبلغ المتبقي عند الاستلام:</span><span>$${remaining}</span></div>
+      `;
+    }
+
+    function copyCode() {
+      navigator.clipboard?.writeText(SHAMCASH_CODE);
+      alert("تم نسخ كود شام كاش: " + SHAMCASH_CODE);
+    }
+
+    function openModal() {
+      document.getElementById("agreementModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("agreementModal").style.display = "none";
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "agreementModal") closeModal();
+    }
+
+    function normalizePhone(raw) {
+      return raw.replace(/[^\d]/g, "");
+    }
+
+    function submitOrder() {
+      const fullName = document.getElementById("fullName").value.trim();
+      const phoneMain = document.getElementById("phoneMain").value.trim();
+      const phoneAlt = document.getElementById("phoneAlt").value.trim();
+      const governorate = document.getElementById("governorate").value;
+      const address = document.getElementById("address").value.trim();
+      const color = document.getElementById("color").value;
+      const txRef = document.getElementById("txRef").value.trim();
+      const agreed = document.getElementById("agreeTerms").checked;
+      const errorBox = document.getElementById("errorMsg");
+
+      const parts = fullName.split(/\s+/).filter(Boolean);
+      if (parts.length < 3) {
+        return showError("يرجى إدخال الاسم الثلاثي كاملاً.");
+      }
+      if (!phoneMain || !phoneAlt) {
+        return showError("يرجى إدخال رقم الهاتف الأساسي ورقم الهاتف البديل.");
+      }
+      if (!governorate || !address) {
+        return showError("يرجى اختيار المحافظة وإدخال مكان السكن بالتفصيل.");
+      }
+      if (!txRef) {
+        return showError("لا يمكن اعتماد طلب الشحن بدون إدخال رقم عملية الدفع في شام كاش.");
+      }
+      if (!agreed) {
+        return showError("يرجى قراءة الاتفاقية والموافقة عليها قبل إرسال الطلب.");
+      }
+
+      errorBox.style.display = "none";
+      const orderId = "GLB-" + Math.floor(100000 + Math.random() * 900000);
+      const remaining = Math.max(0, selectedDevice.price - DEPOSIT_USD);
+
+      const storeMsg = [
+        "طلب جديد - العالمية لأجهزة الآيفون",
+        "رقم الطلب: " + orderId,
+        "الاسم الثلاثي: " + fullName,
+        "رقم الهاتف: " + phoneMain,
+        "رقم بديل: " + phoneAlt,
+        "المحافظة والسكن: " + governorate + " - " + address,
+        "الجهاز: " + selectedDevice.name + " (اللون: " + color + ")",
+        "السعر: $" + selectedDevice.price + " (خصم 30% - شحن مجاني)",
+        "عربون شام كاش: $" + DEPOSIT_USD + " (باسم " + BENEFICIARY + ")",
+        "رقم عملية الدفع: " + txRef,
+        "المتبقي عند الاستلام: $" + remaining
+      ].join("\n");
+
+      const clientMsg = [
+        "مرحباً " + fullName + "،",
+        "تم تسجيل طلبك رقم (" + orderId + ") لدى العالمية لأجهزة الآيفون.",
+        "الجهاز: " + selectedDevice.name + " (" + color + ")",
+        "العربون المسجل: $" + DEPOSIT_USD + " | رقم عملية الدفع: " + txRef,
+        "المتبقي عند الاستلام: $" + remaining + " | الشحن مجاني من السعودية.",
+        "سيتم مراجعة رقم العملية وتأكيد الشحن معك على هذا الرقم."
+      ].join("\n");
+
+      const storeUrl = "https://wa.me/" + STORE_WHATSAPP + "?text=" + encodeURIComponent(storeMsg);
+      const cleanClientPhone = normalizePhone(phoneMain);
+      const clientUrl = cleanClientPhone
+        ? "https://wa.me/" + cleanClientPhone + "?text=" + encodeURIComponent(clientMsg)
+        : "https://wa.me/?text=" + encodeURIComponent(clientMsg);
+
+      document.getElementById("confirmDetails").textContent =
+        "رقم الطلب: " + orderId + " | رقم عملية الدفع: " + txRef + " | المتبقي عند الاستلام: $" + remaining;
+      document.getElementById("storeWaLink").href = storeUrl;
+      document.getElementById("clientWaLink").href = clientUrl;
+      document.getElementById("confirmBox").style.display = "block";
+
+      window.open(storeUrl, "_blank", "noopener");
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("errorMsg");
+      box.textContent = msg;
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    renderDevices();
+  </script>
+</body>
+</html>
